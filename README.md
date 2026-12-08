@@ -37,7 +37,7 @@ public/media/              # 데모 영상, 포스터 이미지
 
 - 이력서 내용이 바뀌면 `data/*.ts`만 수정합니다.
 - 새 사례는 `data/projects.ts`에 메타데이터를 추가하고 `content/projects/<slug>.mdx`에 본문을 씁니다. `featured: true`면 홈 대표 사례에 나옵니다.
-- 본문에서 `<DemoVideo src="/media/xxx.mp4" poster="/media/xxx.webp" />`로 영상을 넣을 수 있습니다.
+- 본문에서 `<DemoVideo src="/media/xxx.mp4" poster="/media/xxx.webp" />`로 영상을 넣을 수 있습니다. 세로 영상은 `portrait`를 붙이면 폭이 줄어듭니다.
 
 ## 컬러
 
