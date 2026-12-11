@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { profile } from "@/data/profile";
 
 export function Hero() {
@@ -12,20 +11,6 @@ export function Hero() {
         앱을 만들어 왔습니다.
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{profile.tagline}</p>
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Link
-          href="/projects"
-          className="rounded-full bg-primary px-6 py-3 font-semibold text-on-primary transition-opacity hover:opacity-90"
-        >
-          프로젝트 보기
-        </Link>
-        <a
-          href="#contact"
-          className="rounded-full border border-border px-6 py-3 font-semibold transition-colors hover:border-text"
-        >
-          연락하기
-        </a>
-      </div>
     </section>
   );
 }

@@ -25,7 +25,7 @@ app/
   projects/[slug]/page.tsx # 사례 상세 (MDX 본문)
 components/
   layout/                  # Header, Footer
-  sections/                # Hero, Highlights, About, Experience, FeaturedProjects, Skills, Education, Contact
+  sections/                # Hero, About, Experience, FeaturedProjects, Skills, Education, Contact
   ui/                      # ProjectCard, Tag, SectionHeading, ThemeToggle, DemoVideo
 content/projects/*.mdx     # 사례 본문
 data/                      # profile, career, skills, projects (메타데이터)
