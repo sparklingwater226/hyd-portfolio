@@ -8,11 +8,13 @@ export function Skills() {
       <SectionHeading eyebrow="Skills" title="기술 스택" />
       <dl className="divide-y divide-border border-y border-border">
         {skills.map((group) => (
-          <div key={group.category} className="grid gap-3 py-5 sm:grid-cols-[10rem_1fr]">
-            <dt className="font-semibold">{group.category}</dt>
+          <div key={group.category} className="grid gap-3 py-6 sm:grid-cols-[10rem_1fr]">
+            <dt className="text-lg font-semibold">{group.category}</dt>
             <dd className="flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <Tag key={item}>{item}</Tag>
+                <Tag key={item} size="md">
+                  {item}
+                </Tag>
               ))}
             </dd>
           </div>

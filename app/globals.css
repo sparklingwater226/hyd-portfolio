@@ -56,6 +56,7 @@
 }
 
 html {
+  font-size: 106.25%; /* 기본 17px: 전체 글자 크기를 한 단계 키움 */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
