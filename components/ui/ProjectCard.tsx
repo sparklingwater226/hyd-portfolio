@@ -6,7 +6,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-primary"
+      className="group flex h-full flex-col rounded-2xl border-2 border-border bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-primary"
     >
       <div className="mb-4 flex flex-wrap gap-1.5">
         {project.tags.map((tag) => (

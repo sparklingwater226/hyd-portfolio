@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { GitHubIcon, MailIcon } from "@/components/ui/icons";
 
 export function Contact() {
   return (
@@ -7,20 +8,24 @@ export function Contact() {
         <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">Contact</p>
         <h2 className="text-3xl font-bold tracking-tight">함께 문제를 풀어 보고 싶다면</h2>
         <p className="mt-4 text-muted">메일로 편하게 연락 주세요.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex justify-center gap-4">
           <a
             href={`mailto:${profile.email}`}
-            className="rounded-full bg-primary px-6 py-3 font-semibold text-on-primary transition-opacity hover:opacity-90"
+            aria-label={`메일 보내기 (${profile.email})`}
+            title={profile.email}
+            className="flex size-14 items-center justify-center rounded-full bg-bg text-text transition-opacity hover:opacity-80"
           >
-            {profile.email}
+            <MailIcon className="size-6" />
           </a>
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-border px-6 py-3 font-semibold transition-colors hover:border-text"
+            aria-label="GitHub"
+            title="GitHub"
+            className="flex size-14 items-center justify-center rounded-full bg-bg text-text transition-opacity hover:opacity-80"
           >
-            GitHub
+            <GitHubIcon className="size-6" />
           </a>
         </div>
       </div>

@@ -1,7 +1,18 @@
 /** 사례 본문(MDX)에서 쓰는 데모 영상. 파일은 public/media/ 아래에 둡니다. */
-export function DemoVideo({ src, poster, caption }: { src: string; poster?: string; caption?: string }) {
+export function DemoVideo({
+  src,
+  poster,
+  caption,
+  portrait = false,
+}: {
+  src: string;
+  poster?: string;
+  caption?: string;
+  /** 세로 영상(모바일 녹화)은 폭을 줄여 가운데에 둡니다. */
+  portrait?: boolean;
+}) {
   return (
-    <figure className="my-8">
+    <figure className={portrait ? "mx-auto my-8 max-w-xs" : "my-8"}>
       <video
         className="w-full rounded-xl border border-border"
         src={src}

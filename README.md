@@ -1,6 +1,6 @@
 # hyd-portfolio
 
-프론트엔드 개발자 도하영의 포트폴리오 사이트입니다.
+소프트웨어 개발자 도하영의 포트폴리오 사이트입니다.
 
 ## 스택
 
@@ -21,11 +21,10 @@ npm run build
 ```
 app/
   page.tsx                 # 홈 (섹션 조합)
-  projects/page.tsx        # 사례 목록 + 태그 필터
   projects/[slug]/page.tsx # 사례 상세 (MDX 본문)
 components/
-  layout/                  # Header, Footer
-  sections/                # Hero, Highlights, About, Experience, FeaturedProjects, Skills, Education, Contact
+  layout/                  # Header (스크롤 방향에 따라 숨김)
+  sections/                # Hero, About, Experience, FeaturedProjects, Skills, Education, Contact
   ui/                      # ProjectCard, Tag, SectionHeading, ThemeToggle, DemoVideo
 content/projects/*.mdx     # 사례 본문
 data/                      # profile, career, skills, projects (메타데이터)
@@ -36,8 +35,8 @@ public/media/              # 데모 영상, 포스터 이미지
 ## 내용 고치기
 
 - 이력서 내용이 바뀌면 `data/*.ts`만 수정합니다.
-- 새 사례는 `data/projects.ts`에 메타데이터를 추가하고 `content/projects/<slug>.mdx`에 본문을 씁니다. `featured: true`면 홈 대표 사례에 나옵니다.
-- 본문에서 `<DemoVideo src="/media/xxx.mp4" poster="/media/xxx.webp" />`로 영상을 넣을 수 있습니다.
+- 새 사례는 `data/projects.ts`에 메타데이터를 추가하고 `content/projects/<slug>.mdx`에 본문을 씁니다. `featured: true`면 홈 "해결한 문제" 섹션에 나옵니다.
+- 본문에서 `<DemoVideo src="/media/xxx.mp4" poster="/media/xxx.webp" />`로 영상을 넣을 수 있습니다. 세로 영상은 `portrait`를 붙이면 폭이 줄어듭니다.
 
 ## 컬러
 

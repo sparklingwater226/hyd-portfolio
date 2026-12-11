@@ -1,15 +1,59 @@
-> 본문 작성 예정입니다. 아래 구조에 맞춰 채워 넣으면 됩니다.
-
 ## 문제
 
-프로덕션 배포 중에 간헐적으로 "Application error: a client-side exception has occurred" 화면이 사용자에게 노출됐습니다. 배포 중에만 생긴다는 점에서 코드 버그가 아니라 배포 과정의 문제로 보고 원인을 추적했습니다.
+프로덕션 배포 중에 간헐적으로 Next.js 기본 에러 화면 "Application error: a client-side exception has occurred" 가 사용자에게 노출됐습니다. 서버 에러가 아니라 클라이언트에서 잡히지 않은 에러였고, 배포 중에만 생긴다는 점에서 코드 버그보다는 배포 과정의 문제로 보고 원인을 추적했습니다.
 
-## 원인
+## 가설과 지표
 
-Rolling update 중에는 이전 빌드와 새 빌드의 Pod가 동시에 트래픽을 받습니다. HTML과 lazy-load 되는 chunk가 서로 다른 빌드에서 오면 해시가 맞지 않아 chunk를 찾지 못합니다.
+- **가설**: Rolling update 중에는 이전 빌드와 새 빌드의 Pod가 동시에 트래픽을 받는다. HTML을 준 Pod와 JS chunk를 요청받은 Pod가 다른 빌드면, chunk 파일명의 해시가 맞지 않아 404가 난다.
+- **확인 방법**: 스테이징에서 배포를 트리거한 채 페이지를 반복해서 이동하며 `_next/static/chunks/*.js` 요청이 모두 200인지, 콘솔에 `ChunkLoadError` 가 없는지 확인
+
+```text
+1. 사용자 → v1 Pod → HTML (chunk 해시 a1b2)
+2. 사용자가 다른 페이지로 이동
+3. 브라우저 → v2 Pod → dashboard-a1b2.js 요청
+4. v2 Pod에는 a1b2 파일이 없음 → 404 → 클라이언트 에러
+```
 
 ## 해결
 
+### 1단계: 설정이 실제로 적용되고 있는지부터
+
+무중단 배포를 위해 Helm `values.yaml` 에 롤링 전략과 probe 값을 넣어 두었는데, 렌더링된 Deployment를 확인해 보니 **하나도 적용되지 않고 있었습니다.** 공용 Helm 템플릿이 `.Values` 를 참조하지 않고 숫자를 하드코딩하고 있었기 때문입니다.
+
+- 템플릿이 values 값을 쓰고, 값이 없으면 기존 하드코딩 값을 fallback으로 쓰도록 수정했습니다. 같은 템플릿을 쓰는 다른 서비스는 동작이 바뀌지 않습니다.
+- `maxSurge: 1, maxUnavailable: 0` 으로 새 Pod가 Ready된 뒤에야 이전 Pod를 내리게 했습니다.
+- `preStop` 에서 15초 대기하고 ALB deregistration delay를 30초로 둬, 엔드포인트 제거가 전파되기 전에 종료 중인 Pod로 요청이 가지 않게 했습니다.
+- ALB session stickiness를 켜서 같은 사용자는 HTML을 받은 Pod에서 chunk를 받게 했습니다.
+
+### 2단계: stickiness만으로는 부족했다
+
+이 조치로 `ChunkLoadError` 는 사라졌지만, 배포 중에 **에러 없이 링크 클릭이 무시되는** 현상이 새로 보였습니다. 고정돼 있던 Pod가 종료되는 순간 ALB가 사용자를 새 빌드 Pod로 보내고, 이전 빌드 기준의 데이터 요청이 실패하는데 라우터가 이를 조용히 삼키고 있었습니다.
+
+stickiness는 "이전 Pod가 살아 있는 동안"만 유효하다는 점이 한계였습니다. Pod는 결국 사라지므로, 이전 빌드 파일이 Pod 밖에 남아 있어야 근본적으로 해결된다고 판단했습니다.
+
+### 3단계: 정적 에셋을 빌드 단위로 S3에서 서빙
+
+- CI에서 커밋 SHA를 `BUILD_ID` 로 빌드하고, `assetPrefix` 를 S3의 `<BUILD_ID>` 경로로, `generateBuildId` 를 같은 값으로 맞췄습니다.
+- 빌드가 Docker 안에서 돌아 러너가 `.next/static` 에 바로 접근할 수 없어서, 임시 컨테이너에서 꺼내 `immutable` 캐시 헤더로 S3에 올리게 했습니다.
+- 버킷·CORS·IAM·수명 주기 정책과 검증 절차를 구축 문서로 남겼습니다.
+
+```ts
+// next.config.ts (요약)
+const buildId = process.env.BUILD_ID;
+const config = {
+  assetPrefix: isProd && buildId ? `${STATIC_ORIGIN}/${buildId}` : undefined,
+  generateBuildId: async () => buildId ?? null,
+};
+```
+
 ## 결과
 
+- 배포 중 간헐적으로 뜨던 클라이언트 에러 화면과 "안 눌리는" 네비게이션이 모두 사라졌습니다.
+- 이전 빌드의 chunk가 S3에 남아 있어 어떤 Pod가 응답해도 상관없어졌고, Pod는 HTML 렌더링만 맡게 됐습니다.
+- 숨어 있던 Helm 템플릿 하드코딩을 고쳐, 이후 probe와 배포 전략 조정이 실제로 반영되게 됐습니다.
+
 ## 배운 점
+
+- "설정을 넣었다" 와 "설정이 적용됐다" 는 다릅니다. 렌더링 결과를 직접 확인하는 습관이 첫 번째 원인을 찾게 했습니다.
+- 첫 해결책이 증상을 줄여도, 새로 생긴 증상이 같은 원인의 다른 얼굴일 수 있습니다. stickiness의 한계를 인정하고 구조를 바꾼 것이 근본 해결로 이어졌습니다.
+- 이후 S3 `assetPrefix` 때문에 CSS 안의 상대 경로 폰트가 404가 나는 부작용도 따라 나왔습니다. 인프라 변경은 그 위에 얹힌 리소스 경로까지 함께 점검해야 한다는 것도 배웠습니다.

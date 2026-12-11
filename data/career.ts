@@ -8,6 +8,8 @@ export type CareerEntry = {
   role: string;
   product: string;
   period: string;
+  /** 서비스 링크. 있으면 이름에 링크를 겁니다. */
+  url?: string;
   description: string;
   groups?: CareerGroup[];
   bullets?: string[];
@@ -16,8 +18,8 @@ export type CareerEntry = {
 
 export const company = {
   name: "(주) 퀀팃",
-  role: "Frontend Engineer",
-  period: "2021.09 ~ 현재",
+  role: "Software Engineer",
+  period: "2021.09 - 2026.11",
 };
 
 export const career: CareerEntry[] = [
@@ -25,9 +27,11 @@ export const career: CareerEntry[] = [
     company: company.name,
     role: company.role,
     product: "머니터링",
-    period: "2023.08 ~ 현재",
+    url: "https://www.moneytoring.ai",
+    period: "2023.08 - 2026.11",
     description:
-      "여러 매체로 분산된 투자 정보를 실시간으로 수집하고 분석하여 맞춤 정보를 제공하는 AI 기반 투자 정보 플랫폼 (APP / WEB)",
+      "여러 매체로 분산된 투자 정보를 실시간으로 수집하고 분석하여 맞춤 정보를 제공하는 AI 기반 투자 정보 플랫폼",
+    stack: ["Next.js", "React", "TypeScript", "Sass", "GraphQL", "React Native", "Redux Toolkit", "Redux-Saga"],
     groups: [
       {
         title: "제품 성장 · 실험",
@@ -98,7 +102,7 @@ export const career: CareerEntry[] = [
     company: company.name,
     role: company.role,
     product: "퀀팃투자자문 홈페이지",
-    period: "2023.07 ~ 2023.08",
+    period: "2023.07 - 2023.08",
     description: "퀀팃의 AI 핀테크 기술을 활용하는 금융투자회사, 퀀팃의 자회사",
     bullets: [
       "기존 React로 구현되어 있던 페이지를 Next.js로 리팩토링하여 SEO 최적화",
@@ -109,8 +113,8 @@ export const career: CareerEntry[] = [
   {
     company: company.name,
     role: company.role,
-    product: "올리 (서비스 종료)",
-    period: "2021.09 ~ 2023.07",
+    product: "올리",
+    period: "2021.09 - 2023.07",
     description: "국내 상장된 국내외 ETF에 투자하는 로보어드바이저 서비스",
     bullets: [
       "앱 회원가입 및 온보딩, 투자성향검사, 마이페이지, 컨텐츠 페이지 개발",
@@ -121,8 +125,8 @@ export const career: CareerEntry[] = [
 ];
 
 export const education = [
-  { title: "University of Notre Dame", detail: "사회학과 학사 · Notre Dame, Indiana, USA", period: "2011.09 ~ 2015.05" },
-  { title: "소프트웨어 엔지니어링 부트캠프", detail: "수료", period: "2021.03 ~ 2021.07" },
+  { title: "University of Notre Dame", detail: "사회학과 학사 · Notre Dame, Indiana, USA", period: "2011 - 2015" },
+  { title: "소프트웨어 엔지니어링 부트캠프 수료", period: "2021" },
 ];
 
-export const awards = [{ title: "사내 우수직원상 “퀀팃맨” 수상", period: "2024 하반기" }];
+export const awards = [{ title: "사내 우수직원상 “믹스맨” 수상", period: "2024" }];
