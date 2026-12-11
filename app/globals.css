@@ -12,6 +12,7 @@
   --primary: #77f502;
   --on-primary: #05121f;
   --accent-text: #3a7500; /* 흰 배경 위 글자용 진한 녹색 (5.6:1) */
+  --highlight: #77f502; /* 글자 아래 형광펜 강조 */
   color-scheme: light;
 }
 
@@ -25,6 +26,7 @@
   --primary: #77f502;
   --on-primary: #05121f;
   --accent-text: #77f502;
+  --highlight: rgb(119 245 2 / 0.35); /* 어두운 배경에서는 반투명으로 눈부심을 줄임 */
   color-scheme: dark;
 }
 
@@ -38,6 +40,7 @@
     --primary: #77f502;
     --on-primary: #05121f;
     --accent-text: #77f502;
+  --highlight: rgb(119 245 2 / 0.35); /* 어두운 배경에서는 반투명으로 눈부심을 줄임 */
     color-scheme: dark;
   }
 }

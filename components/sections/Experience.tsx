@@ -54,7 +54,7 @@ export function Experience() {
                             {item.projectSlug && (
                               <Link
                                 href={`/projects/${item.projectSlug}`}
-                                className="ml-2 whitespace-nowrap font-medium text-accent hover:underline"
+                                className="ml-2 inline-flex items-center whitespace-nowrap rounded-full bg-border px-3 py-0.5 align-middle text-sm font-semibold text-text transition-opacity hover:opacity-80"
                               >
                                 사례 보기 →
                               </Link>
