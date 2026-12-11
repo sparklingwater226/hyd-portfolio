@@ -121,8 +121,8 @@ export const career: CareerEntry[] = [
 ];
 
 export const education = [
-  { title: "University of Notre Dame", detail: "사회학과 학사 · Notre Dame, Indiana, USA", period: "2011.09 ~ 2015.05" },
-  { title: "소프트웨어 엔지니어링 부트캠프", detail: "수료", period: "2021.03 ~ 2021.07" },
+  { title: "University of Notre Dame", detail: "사회학과 학사 · Notre Dame, Indiana, USA", period: "2011 - 2015" },
+  { title: "소프트웨어 엔지니어링 부트캠프 수료", period: "2021" },
 ];
 
-export const awards = [{ title: "사내 우수직원상 “퀀팃맨” 수상", period: "2024 하반기" }];
+export const awards = [{ title: "사내 우수직원상 “믹스맨” 수상", period: "2024" }];

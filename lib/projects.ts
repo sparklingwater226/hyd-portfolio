@@ -11,7 +11,3 @@ export function getFeaturedProjects(): Project[] {
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
-
-export function getAllTags(): string[] {
-  return Array.from(new Set(projects.flatMap((p) => p.tags)));
-}

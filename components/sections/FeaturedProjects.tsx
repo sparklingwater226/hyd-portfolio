@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getFeaturedProjects } from "@/lib/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
@@ -12,11 +11,6 @@ export function FeaturedProjects() {
         {projects.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
-      </div>
-      <div className="mt-10 text-center">
-        <Link href="/projects" className="font-medium text-accent hover:underline">
-          전체 사례 보기 →
-        </Link>
       </div>
     </section>
   );

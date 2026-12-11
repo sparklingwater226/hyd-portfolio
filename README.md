@@ -21,7 +21,6 @@ npm run build
 ```
 app/
   page.tsx                 # 홈 (섹션 조합)
-  projects/page.tsx        # 사례 목록 + 태그 필터
   projects/[slug]/page.tsx # 사례 상세 (MDX 본문)
 components/
   layout/                  # Header, Footer
