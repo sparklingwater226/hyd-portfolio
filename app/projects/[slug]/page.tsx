@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/#projects" className="text-sm text-muted hover:text-text">
-        ← 대표 사례
+        ← 해결한 문제
       </Link>
 
       <header className="mt-6 border-b border-border pb-10">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { AutoHideHeader } from "./AutoHideHeader";
 
 const nav = [
   { href: "/#about", label: "About" },
@@ -11,7 +12,7 @@ const nav = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-bg/85 backdrop-blur">
+    <AutoHideHeader>
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link href="/" className="font-bold tracking-tight">
           {profile.name}
@@ -30,6 +31,6 @@ export function Header() {
           <ThemeToggle />
         </nav>
       </div>
-    </header>
+    </AutoHideHeader>
   );
 }
