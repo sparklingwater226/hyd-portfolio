@@ -6,7 +6,7 @@ import { AutoHideHeader } from "./AutoHideHeader";
 const nav = [
   { href: "/#about", label: "About" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#projects", label: "Projects" },
+  { href: "/#projects", label: "Impact" },
   { href: "/#contact", label: "Contact" },
 ];
 
