@@ -8,6 +8,8 @@ export type CareerEntry = {
   role: string;
   product: string;
   period: string;
+  /** 서비스 링크. 있으면 이름에 링크를 겁니다. */
+  url?: string;
   description: string;
   groups?: CareerGroup[];
   bullets?: string[];
@@ -16,7 +18,7 @@ export type CareerEntry = {
 
 export const company = {
   name: "(주) 퀀팃",
-  role: "Frontend Engineer",
+  role: "Software Engineer",
   period: "2021.09 - 2026.11",
 };
 
@@ -25,6 +27,7 @@ export const career: CareerEntry[] = [
     company: company.name,
     role: company.role,
     product: "머니터링",
+    url: "https://www.moneytoring.ai",
     period: "2023.08 - 2026.11",
     description:
       "여러 매체로 분산된 투자 정보를 실시간으로 수집하고 분석하여 맞춤 정보를 제공하는 AI 기반 투자 정보 플랫폼 (APP / WEB)",

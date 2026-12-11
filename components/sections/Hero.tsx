@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { MailIcon } from "@/components/ui/icons";
 
 export function Hero() {
   return (
@@ -11,6 +12,13 @@ export function Hero() {
         앱을 만들어 왔습니다.
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{profile.tagline}</p>
+      <a
+        href={`mailto:${profile.email}`}
+        className="mt-6 inline-flex items-center gap-2 font-medium text-accent hover:underline"
+      >
+        <MailIcon className="size-5" />
+        {profile.email}
+      </a>
     </section>
   );
 }

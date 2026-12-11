@@ -1,7 +1,7 @@
 export const profile = {
   name: "도하영",
-  role: "프론트엔드 개발자",
-  headline: "핀테크 B2C 서비스에서 5년간 웹과 앱을 만들어 온 프론트엔드 개발자",
+  role: "소프트웨어 개발자",
+  headline: "핀테크 B2C 서비스에서 5년간 웹과 앱을 만들어 온 소프트웨어 개발자",
   tagline:
     "Next.js SSR 웹, React Native 앱, 앱 내 웹뷰를 함께 다루며 어떤 화면에서든 이질감 없는 경험을 만듭니다.",
   email: "sparklingwater226@gmail.com",

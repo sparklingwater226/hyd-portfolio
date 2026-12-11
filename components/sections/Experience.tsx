@@ -22,7 +22,20 @@ export function Experience() {
               className="absolute -left-[33px] top-2 size-3 rounded-full bg-primary ring-4 ring-bg sm:-left-[41px]"
             />
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h4 className="text-xl font-bold">{entry.product}</h4>
+              <h4 className="text-xl font-bold">
+                {entry.url ? (
+                  <a
+                    href={entry.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent underline underline-offset-4"
+                  >
+                    {entry.product}
+                  </a>
+                ) : (
+                  entry.product
+                )}
+              </h4>
               <p className="text-sm text-muted">{entry.period}</p>
             </div>
             <p className="mt-1 text-sm text-muted">{entry.description}</p>
