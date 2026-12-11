@@ -67,10 +67,13 @@ export function Experience() {
             )}
 
             {entry.stack && (
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {entry.stack.map((s) => (
-                  <Tag key={s}>{s}</Tag>
-                ))}
+              <div className="mt-6">
+                <h5 className="mb-2 font-semibold">사용 기술</h5>
+                <div className="flex flex-wrap gap-1.5">
+                  {entry.stack.map((s) => (
+                    <Tag key={s}>{s}</Tag>
+                  ))}
+                </div>
               </div>
             )}
           </li>
