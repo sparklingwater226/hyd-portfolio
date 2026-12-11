@@ -30,7 +30,7 @@ export const career: CareerEntry[] = [
     url: "https://www.moneytoring.ai",
     period: "2023.08 - 2026.11",
     description:
-      "여러 매체로 분산된 투자 정보를 실시간으로 수집하고 분석하여 맞춤 정보를 제공하는 AI 기반 투자 정보 플랫폼 (APP / WEB)",
+      "여러 매체로 분산된 투자 정보를 실시간으로 수집하고 분석하여 맞춤 정보를 제공하는 AI 기반 투자 정보 플랫폼",
     stack: ["Next.js", "React", "TypeScript", "Sass", "GraphQL", "React Native", "Redux Toolkit", "Redux-Saga"],
     groups: [
       {

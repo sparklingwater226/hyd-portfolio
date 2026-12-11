@@ -13,7 +13,7 @@ export function Contact() {
             href={`mailto:${profile.email}`}
             aria-label={`메일 보내기 (${profile.email})`}
             title={profile.email}
-            className="flex size-14 items-center justify-center rounded-full bg-primary text-on-primary transition-opacity hover:opacity-90"
+            className="flex size-14 items-center justify-center rounded-full bg-bg text-text transition-opacity hover:opacity-80"
           >
             <MailIcon className="size-6" />
           </a>
@@ -23,7 +23,7 @@ export function Contact() {
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            className="flex size-14 items-center justify-center rounded-full bg-primary text-on-primary transition-opacity hover:opacity-90"
+            className="flex size-14 items-center justify-center rounded-full bg-bg text-text transition-opacity hover:opacity-80"
           >
             <GitHubIcon className="size-6" />
           </a>
