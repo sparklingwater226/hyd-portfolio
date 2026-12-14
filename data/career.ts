@@ -39,7 +39,7 @@ export const career: CareerEntry[] = [
           {
             text: "모바일 웹과 iOS·Android 앱의 개발과 릴리즈를 단독으로 맡고, 앱 안의 웹뷰 웹앱과 관리자 웹은 직접 만들어 운영",
           },
-          { text: "해외 외주 개발사의 PR 리뷰 96건·머지 125건을 맡아 코드 품질 기준을 지키고, 외주가 빠진 뒤 React Native 앱을 인수해 레거시 코드 정리" },
+          { text: "해외 외주 개발사의 PR 리뷰 96건·머지 125건을 맡아 코드 품질 기준을 지키고, 외주가 빠진 뒤 React Native 앱을 인수해 운영" },
         ],
       },
       {
@@ -88,6 +88,9 @@ export const career: CareerEntry[] = [
           {
             text: "10여 개 도메인의 주요 화면을 React Native에서 Next.js SSR 웹뷰로 전환해 플랫폼 간 기능·UX 차이를 없애고, 화면 수정을 앱 심사 없이 배포할 수 있게 함",
             projectSlug: "rn-to-webview",
+          },
+          {
+            text: "전역 객체와 redux에 이중 저장되던 상태를 도메인별 슬라이스로 모으고 중복 모듈을 통합(account 42 → 27개)하는 등 외주 레거시 약 14.5만 줄을 정리해, TypeScript 에러를 122건에서 0건으로 줄이고 숨어 있던 사용자 버그 7건을 해결",
           },
           {
             text: "React Native 플랫폼을 롤백 가능한 단계로 나눠 최신화하고(RN 0.81, New Architecture), Android 앱 코드 크기를 51% 줄임",
