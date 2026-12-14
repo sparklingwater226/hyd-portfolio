@@ -31,8 +31,28 @@ export const career: CareerEntry[] = [
     period: "2023.08 - 2026.11",
     description:
       "여러 매체로 분산된 투자 정보를 실시간으로 수집하고 분석하여 맞춤 정보를 제공하는 AI 기반 투자 정보 플랫폼",
-    stack: ["Next.js", "React", "TypeScript", "Sass", "GraphQL", "React Native", "Redux Toolkit", "Redux-Saga"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Sass",
+      "GraphQL",
+      "React Native",
+      "Redux Toolkit",
+      "Redux-Saga",
+    ],
     groups: [
+      {
+        title: "리드 · 협업",
+        items: [
+          {
+            text: "머니터링 프론트엔드 5개 제품(데스크톱 웹, 모바일 웹, React Native 앱, 앱 내 웹뷰, 관리자 웹)의 주 개발자로 개발부터 릴리즈까지 담당 (팀 전체 커밋의 약 62%)",
+          },
+          {
+            text: "해외 외주 개발사의 PR 리뷰 96건·머지 125건을 맡아 코드 품질 기준을 지키고, 외주가 빠진 뒤 React Native 앱을 인수해 운영",
+          },
+        ],
+      },
       {
         title: "제품 성장 · 실험",
         items: [
@@ -40,59 +60,70 @@ export const career: CareerEntry[] = [
             text: "온보딩 A/B 테스트 체계(사용자 배정·지표 계측)를 구축하고 검증된 B안을 전체 적용해 관심 종목을 담는 사용자 비율을 5.9%에서 69.2%로 약 12배 개선",
             projectSlug: "onboarding-ab-test",
           },
-          { text: "가입 단계의 본인인증을 제거해 가입 절차를 간소화, 가입 전환율을 58.9%에서 73.2%로 개선" },
           {
-            text: "관심 종목 해제 시 여러 그룹에서 한꺼번에 삭제되던 UX 문제를 발굴해 기획·POC·출시까지 주도. 기존 GraphQL API 조합만으로 구현 가능함을 POC로 검증해 백엔드 개발 없이 출시",
+            text: "가입 단계의 본인인증을 제거해 가입 절차를 간소화, 가입 전환율을 58.9%에서 73.2%로 개선",
+          },
+          {
+            text: "네 곳에 흩어진 관심 종목 상태를 하나로 모아 동기화 버그 10여 건을 해결하고, 여러 그룹에서 한꺼번에 삭제되던 해제 UX를 POC로 검증해 개선",
+          },
+          {
+            text: "기획·디자인 지원 없이 Next.js + Django로 커뮤니티 POC(무한 스크롤 피드, 에디터, 댓글)와 백오피스 관리자 페이지를 풀스택 개발",
           },
         ],
       },
       {
-        title: "웹 플랫폼 · 인증",
+        title: "웹 플랫폼",
         items: [
-          { text: "소셜 로그인을 서버에서 Firebase ID 토큰을 검증하는 V2 API로 전환해 인증 보안 강화" },
           {
-            text: "앱 전용이던 로그인·회원가입을 모바일 웹으로 이식 (HttpOnly 쿠키 토큰 관리, GraphQL 프록시와 토큰 자동 갱신, SSR 로그인 상태 조회 설계·구현)",
+            text: "약 20시간마다 메모리 부족으로 재시작되던 서버와 꺼져 있던 SSR을 원인부터 고쳐, 검색엔진이 읽는 종목 페이지 본문을 0자에서 3,762자로 복구",
+            projectSlug: "ssr-recovery",
           },
           {
-            text: "SSR에서 요청 간 공유되던 Relay environment로 사용자 데이터가 섞일 수 있던 문제와, 방문자 IP 헤더 때문에 fetch 캐시가 쪼개져 upstream 호출이 늘던 문제 해결",
-            projectSlug: "ssr-relay-isolation",
+            text: "색인 제외 약 14만 건의 원인이던 모바일 리다이렉트를 없애고 2~3번 거치던 리다이렉트를 1번으로 줄이는 등 기술 SEO를 정비해, 이후 3개월 검색 클릭 118% 증가",
+            projectSlug: "technical-seo",
           },
           {
-            text: "TradingView 차트 커스터마이징과 가격 polling·WebSocket 기반 실시간 시세 연동",
-            projectSlug: "crypto-websocket",
+            text: "소셜 로그인시 uid만 서버에 넘기던 방식을, 서버가 서명된 Firebase ID 토큰을 검증하는 방식으로 전환해 인증 보안 강화",
           },
-          { text: "메타데이터·canonical 정비와 데스크톱·모바일 웹 간 페이지 불일치 해소로 SEO 개선" },
+          {
+            text: "TradingView 차트와 실시간 시세(polling·WebSocket)를 구현하고, 장 시간을 서버 API로 옮겨 애프터마켓 같은 일정 변경에 FE 배포 없이 대응",
+          },
+          {
+            text: "보안 취약점 대응과 3개 웹 앱의 코드 공유를 위해 Next.js 14 → 16, React 19 메이저 업그레이드를 기존 사용자 데이터 호환을 지키며 진행",
+          },
         ],
       },
       {
         title: "앱 · 웹뷰",
         items: [
           {
-            text: "주요 화면을 React Native에서 Next.js SSR 웹뷰로 전환해 로딩 시간을 단축하고 플랫폼 간 기능·UX 불일치 해소",
+            text: "10여 개 도메인의 주요 화면을 React Native에서 Next.js SSR 웹뷰로 전환해 플랫폼 간 기능·UX 차이를 없애고, 화면 수정을 앱 심사 없이 배포할 수 있게 함",
             projectSlug: "rn-to-webview",
           },
-          { text: "해외 외주 개발사의 프론트엔드 코드 리뷰·커뮤니케이션을 전담하고, 인계받은 산출물의 레거시 코드 정리" },
+          {
+            text: "전역 객체와 redux에 이중 저장되던 상태를 도메인별 슬라이스로 모으고 중복된 로직을 가진 모듈을 통합(42 → 27개)하는 등 외주 레거시 약 14.5만 줄을 정리해, TypeScript 에러를 122건에서 0건으로 줄이고 숨어 있던 사용자 버그 7건을 해결",
+          },
+          {
+            text: "React Native 플랫폼을 롤백 가능한 단계로 나눠 최신화하고(RN 0.81, New Architecture), Android 앱 코드 크기를 51% 줄임",
+          },
         ],
       },
       {
-        title: "배포 · 인프라",
+        title: "플랫폼 · 개발 생산성",
         items: [
           {
-            text: "배포 중 Next.js chunk mismatch로 생기던 에러를 해결해 무중단 배포 개선",
+            text: "레포마다 복사돼 있던 Quill 에디터와 TradingView 차트 datafeed를 공용 패키지로 분리하고 릴리즈를 자동화해, 중복 코드 약 7,500줄 삭제",
+            projectSlug: "shared-packages",
+          },
+          {
+            text: "배포할 때마다 사용자에게 간헐적으로 뜨던 에러 화면을 원인(이전·새 빌드 혼재)부터 고쳐 무중단 배포 개선",
             projectSlug: "nextjs-chunk-mismatch",
           },
-          { text: "제품 웹사이트·이미지 서버·백오피스를 직접 배포하고, 리브랜딩에 따른 도메인 이전과 AWS 리소스 관리" },
           {
-            text: "공용 Quill 에디터 패키지를 만들고 rc·정식 릴리즈를 자동화해 제품에 적용",
-            projectSlug: "shared-quill-editor",
+            text: "GitHub Actions·Docker로 CI/CD를 구축하고, Helm values·GitOps 매니페스트로 환경변수와 ingress를 관리",
           },
-        ],
-      },
-      {
-        title: "POC · 풀스택",
-        items: [
           {
-            text: "기획·디자인 지원 없이 Next.js + Django로 커뮤니티 POC(무한 스크롤 피드, 에디터, 댓글)와 백오피스 관리자 페이지를 풀스택 개발",
+            text: "Claude Code 커스텀 스킬과 레포별 에이전트 규칙(CLAUDE.md)을 만들어 반복 작업을 자동화하고, 사람과 AI가 같은 컨벤션을 따르게 함",
           },
         ],
       },
@@ -118,15 +149,21 @@ export const career: CareerEntry[] = [
     description: "국내 상장된 국내외 ETF에 투자하는 로보어드바이저 서비스",
     bullets: [
       "앱 회원가입 및 온보딩, 투자성향검사, 마이페이지, 컨텐츠 페이지 개발",
-      "운영 CMS 페이지를 구축하며 Headless CMS인 Strapi의 GraphQL custom resolver를 개발해 Strapi와 GraphQL API를 함께 쓸 때 생기던 문제 해결",
+      "Headless CMS(Strapi)를 서비스에 연동해 운영 CMS 페이지 구축",
     ],
     stack: ["Flutter", "React", "GraphQL", "Node.js"],
   },
 ];
 
 export const education = [
-  { title: "University of Notre Dame", detail: "사회학과 학사 · Notre Dame, Indiana, USA", period: "2011 - 2015" },
+  {
+    title: "University of Notre Dame",
+    detail: "사회학과 학사 · Notre Dame, Indiana, USA",
+    period: "2011 - 2015",
+  },
   { title: "소프트웨어 엔지니어링 부트캠프 수료", period: "2021" },
 ];
 
-export const awards = [{ title: "사내 우수직원상 “믹스맨” 수상", period: "2024" }];
+export const awards = [
+  { title: "사내 우수직원상 “믹스맨” 수상", period: "2024" },
+];

@@ -7,6 +7,7 @@ export type Project = {
   tags: string[];
   stack: string[];
   period: string;
+  /** false면 메인 목록에는 없고 경력사항 링크로만 열립니다. */
   featured: boolean;
 };
 
@@ -33,23 +34,23 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "crypto-websocket",
-    title: "가상자산 WebSocket: reference counting과 채널 병합",
-    summary: "여러 컴포넌트가 동시에 실시간 시세를 구독해도 연결 하나를 공유하도록 구독을 세고 채널을 병합했습니다.",
-    result: "연결 하나로 실시간 시세 공유, 거래소 변경 시 약 3초 지연 해소",
-    tags: ["실시간", "성능"],
-    stack: ["TypeScript", "WebSocket", "TradingView"],
-    period: "2026.03 ~ 2026.04",
+    slug: "technical-seo",
+    title: "단일 도메인 기술 SEO 정비",
+    summary: "중복 URL과 다단계 리다이렉트를 edge router 한 곳에서 정규화하고, 데스크톱·모바일 웹의 라우트를 전수 대조해 맞췄습니다.",
+    result: "검색 클릭 118% 증가, 중복(대체) 페이지 37% 감소, 2~3홉 리다이렉트를 1홉으로",
+    tags: ["SEO", "멀티 레포"],
+    stack: ["Next.js", "Hono", "AWS (ALB, Route53)", "TypeScript"],
+    period: "2026.06 ~ 2026.11",
     featured: true,
   },
   {
-    slug: "ssr-relay-isolation",
-    title: "SSR Relay environment 격리와 fetch 캐시 정리",
-    summary: "요청 간 공유되던 Relay environment를 요청 단위로 격리하고, 방문자 IP 헤더 때문에 쪼개지던 fetch 캐시를 바로잡았습니다.",
-    result: "사용자 데이터 혼입 위험 제거, 새 IP 첫 요청 upstream 호출 5회 → 0회",
-    tags: ["SSR", "데이터 페칭"],
-    stack: ["Next.js", "Relay", "GraphQL"],
-    period: "2026.09 ~ 2026.11",
+    slug: "ssr-recovery",
+    title: "SSR 복구와 요청 간 Relay Store 격리",
+    summary: "모든 SSR 요청이 Relay Store 하나를 공유해 생기던 주기적 OOM을 고치고, 비어 있던 SSR HTML과 IP마다 쪼개지던 fetch 캐시를 바로잡았습니다.",
+    result: "20시간 주기 Pod OOM 원인 해결, SSR 본문 0 → 3,762자, 새 IP upstream 호출 5회 → 0회",
+    tags: ["SSR", "성능"],
+    stack: ["Next.js", "Relay", "GraphQL", "Kubernetes"],
+    period: "2026.02 ~ 2026.11",
     featured: true,
   },
   {
@@ -63,13 +64,23 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "shared-quill-editor",
-    title: "공용 Quill 에디터 패키지와 릴리즈 자동화",
-    summary: "레포마다 복사돼 버그 수정이 어긋나던 에디터 코드를 공용 패키지로 분리하고 rc·정식 릴리즈를 자동화했습니다.",
-    result: "네 벌의 에디터 코드를 패키지 하나로, 중복 코드 약 1,800줄 삭제",
+    slug: "shared-packages",
+    title: "공용 패키지 2종: 에디터와 차트 datafeed",
+    summary: "레포마다 복사돼 어긋나던 Quill 에디터와 TradingView datafeed를 공용 패키지로 분리하고, registry 없이 릴리즈를 자동화했습니다.",
+    result: "중복 코드 약 7,500줄 삭제, 숨은 버그 6건 수정",
     tags: ["공통 패키지", "생산성"],
-    stack: ["TypeScript", "React", "Quill", "GitHub Actions"],
+    stack: ["TypeScript", "React", "Quill", "TradingView", "GitHub Actions"],
     period: "2026.10 ~ 2026.11",
     featured: true,
+  },
+  {
+    slug: "crypto-websocket",
+    title: "가상자산 WebSocket: reference counting과 채널 병합",
+    summary: "여러 컴포넌트가 동시에 실시간 시세를 구독해도 연결 하나를 공유하도록 구독을 세고 채널을 병합했습니다.",
+    result: "연결 하나로 실시간 시세 공유, 거래소 변경 시 약 3초 지연 해소",
+    tags: ["실시간", "성능"],
+    stack: ["TypeScript", "WebSocket", "TradingView"],
+    period: "2026.03 ~ 2026.04",
+    featured: false,
   },
 ];
