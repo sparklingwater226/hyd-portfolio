@@ -31,15 +31,26 @@ export const career: CareerEntry[] = [
     period: "2023.08 - 2026.11",
     description:
       "여러 매체로 분산된 투자 정보를 실시간으로 수집하고 분석하여 맞춤 정보를 제공하는 AI 기반 투자 정보 플랫폼",
-    stack: ["Next.js", "React", "TypeScript", "Sass", "GraphQL", "React Native", "Redux Toolkit", "Redux-Saga"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Sass",
+      "GraphQL",
+      "React Native",
+      "Redux Toolkit",
+      "Redux-Saga",
+    ],
     groups: [
       {
         title: "리드 · 협업",
         items: [
           {
-            text: "머니터링 프론트엔드 5개 제품(데스크톱 웹, 모바일 웹, iOS·Android 앱, 앱 내 웹뷰, 관리자 웹)의 주 개발자로 개발부터 릴리즈까지 담당 (팀 전체 커밋의 약 62%)",
+            text: "머니터링 프론트엔드 5개 제품(데스크톱 웹, 모바일 웹, React Native 앱, 앱 내 웹뷰, 관리자 웹)의 주 개발자로 개발부터 릴리즈까지 담당 (팀 전체 커밋의 약 62%)",
           },
-          { text: "해외 외주 개발사의 PR 리뷰 96건·머지 125건을 맡아 코드 품질 기준을 지키고, 외주가 빠진 뒤 React Native 앱을 인수해 운영" },
+          {
+            text: "해외 외주 개발사의 PR 리뷰 96건·머지 125건을 맡아 코드 품질 기준을 지키고, 외주가 빠진 뒤 React Native 앱을 인수해 운영",
+          },
         ],
       },
       {
@@ -49,7 +60,9 @@ export const career: CareerEntry[] = [
             text: "온보딩 A/B 테스트 체계(사용자 배정·지표 계측)를 구축하고 검증된 B안을 전체 적용해 관심 종목을 담는 사용자 비율을 5.9%에서 69.2%로 약 12배 개선",
             projectSlug: "onboarding-ab-test",
           },
-          { text: "가입 단계의 본인인증을 제거해 가입 절차를 간소화, 가입 전환율을 58.9%에서 73.2%로 개선" },
+          {
+            text: "가입 단계의 본인인증을 제거해 가입 절차를 간소화, 가입 전환율을 58.9%에서 73.2%로 개선",
+          },
           {
             text: "네 곳에 흩어진 관심 종목 상태를 하나로 모아 동기화 버그 10여 건을 해결하고, 여러 그룹에서 한꺼번에 삭제되던 해제 UX를 POC로 검증해 개선",
           },
@@ -70,14 +83,13 @@ export const career: CareerEntry[] = [
             projectSlug: "technical-seo",
           },
           {
-            text: "앱에서만 되던 로그인·회원가입을 모바일 웹에 약 2주 만에 붙여, 비로그인 전용이던 웹에서 관심·알림 기능을 제공",
-          },
-          { text: "소셜 로그인을 서버에서 Firebase ID 토큰을 검증하는 V2 API로 전환해 인증 보안 강화" },
-          {
-            text: "한국장 애프터마켓 도입에 맞춰 차트의 장 시간을 서버 API로 옮겨, 데이터팀 반영일과 FE 배포를 분리",
+            text: "소셜 로그인시 uid만 서버에 넘기던 방식을, 서버가 서명된 Firebase ID 토큰을 검증하는 방식으로 전환해 인증 보안 강화",
           },
           {
-            text: "TradingView 차트 커스터마이징과 가격 polling·WebSocket 기반 실시간 시세 연동",
+            text: "TradingView 차트와 실시간 시세(polling·WebSocket)를 구현하고, 장 시간을 서버 API로 옮겨 애프터마켓 같은 일정 변경에 FE 배포 없이 대응",
+          },
+          {
+            text: "보안 취약점 대응과 3개 웹 앱의 코드 공유를 위해 Next.js 14 → 16, React 19 메이저 업그레이드를 기존 사용자 데이터 호환을 지키며 진행",
           },
         ],
       },
@@ -89,7 +101,7 @@ export const career: CareerEntry[] = [
             projectSlug: "rn-to-webview",
           },
           {
-            text: "전역 객체와 redux에 이중 저장되던 상태를 도메인별 슬라이스로 모으고 중복 모듈을 통합(account 42 → 27개)하는 등 외주 레거시 약 14.5만 줄을 정리해, TypeScript 에러를 122건에서 0건으로 줄이고 숨어 있던 사용자 버그 7건을 해결",
+            text: "전역 객체와 redux에 이중 저장되던 상태를 도메인별 슬라이스로 모으고 중복된 로직을 가진 모듈을 통합(42 → 27개)하는 등 외주 레거시 약 14.5만 줄을 정리해, TypeScript 에러를 122건에서 0건으로 줄이고 숨어 있던 사용자 버그 7건을 해결",
           },
           {
             text: "React Native 플랫폼을 롤백 가능한 단계로 나눠 최신화하고(RN 0.81, New Architecture), Android 앱 코드 크기를 51% 줄임",
@@ -104,16 +116,15 @@ export const career: CareerEntry[] = [
             projectSlug: "shared-packages",
           },
           {
-            text: "보안 취약점 대응과 3개 웹 앱의 코드 공유를 위해 Next.js 14 → 16, React 19 메이저 업그레이드를 기존 사용자 데이터 호환을 지키며 진행",
-          },
-          {
             text: "배포할 때마다 사용자에게 간헐적으로 뜨던 에러 화면을 원인(이전·새 빌드 혼재)부터 고쳐 무중단 배포 개선",
             projectSlug: "nextjs-chunk-mismatch",
           },
           {
+            text: "GitHub Actions·Docker로 CI/CD를 구축하고, Helm values·GitOps 매니페스트로 환경변수와 ingress를 관리",
+          },
+          {
             text: "Claude Code 커스텀 스킬과 레포별 에이전트 규칙(CLAUDE.md)을 만들어 반복 작업을 자동화하고, 사람과 AI가 같은 컨벤션을 따르게 함",
           },
-          { text: "제품 웹사이트·이미지 서버·백오피스를 직접 배포하고, 리브랜딩에 따른 도메인 이전과 AWS 리소스 관리" },
         ],
       },
     ],
@@ -145,8 +156,14 @@ export const career: CareerEntry[] = [
 ];
 
 export const education = [
-  { title: "University of Notre Dame", detail: "사회학과 학사 · Notre Dame, Indiana, USA", period: "2011 - 2015" },
+  {
+    title: "University of Notre Dame",
+    detail: "사회학과 학사 · Notre Dame, Indiana, USA",
+    period: "2011 - 2015",
+  },
   { title: "소프트웨어 엔지니어링 부트캠프 수료", period: "2021" },
 ];
 
-export const awards = [{ title: "사내 우수직원상 “믹스맨” 수상", period: "2024" }];
+export const awards = [
+  { title: "사내 우수직원상 “믹스맨” 수상", period: "2024" },
+];
