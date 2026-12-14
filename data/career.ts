@@ -136,7 +136,7 @@ export const career: CareerEntry[] = [
     description: "국내 상장된 국내외 ETF에 투자하는 로보어드바이저 서비스",
     bullets: [
       "앱 회원가입 및 온보딩, 투자성향검사, 마이페이지, 컨텐츠 페이지 개발",
-      "운영 CMS 페이지를 구축하며 Headless CMS인 Strapi의 GraphQL custom resolver를 개발해 Strapi와 GraphQL API를 함께 쓸 때 생기던 문제 해결",
+      "Headless CMS(Strapi)를 서비스에 연동해 운영 CMS 페이지 구축",
     ],
     stack: ["Flutter", "React", "GraphQL", "Node.js"],
   },
