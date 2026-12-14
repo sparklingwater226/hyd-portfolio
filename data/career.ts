@@ -74,6 +74,9 @@ export const career: CareerEntry[] = [
           },
           { text: "소셜 로그인을 서버에서 Firebase ID 토큰을 검증하는 V2 API로 전환해 인증 보안 강화" },
           {
+            text: "한국장 애프터마켓 도입에 맞춰 차트에 하드코딩돼 있던 장 시간을 서버 장 일정 API로 옮기고(API 직접 구현) 데스크톱 웹·모바일 웹·웹뷰 차트를 전환해, 데이터팀 반영일과 FE 배포를 분리",
+          },
+          {
             text: "TradingView 차트 커스터마이징과 가격 polling·WebSocket 기반 실시간 시세 연동",
             projectSlug: "crypto-websocket",
           },
