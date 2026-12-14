@@ -66,7 +66,7 @@ export const career: CareerEntry[] = [
             projectSlug: "ssr-recovery",
           },
           {
-            text: "색인 제외 약 14만 건의 원인이던 모바일 리다이렉트를 없애고, 2~3번 거치던 리다이렉트를 1번으로 줄이는 등 기술 SEO 정비",
+            text: "색인 제외 약 14만 건의 원인이던 모바일 리다이렉트를 없애고 2~3번 거치던 리다이렉트를 1번으로 줄이는 등 기술 SEO를 정비해, 이후 3개월 검색 클릭 118% 증가",
             projectSlug: "technical-seo",
           },
           {

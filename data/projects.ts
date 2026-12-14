@@ -37,7 +37,7 @@ export const projects: Project[] = [
     slug: "technical-seo",
     title: "단일 도메인 기술 SEO 정비",
     summary: "중복 URL과 다단계 리다이렉트를 edge router 한 곳에서 정규화하고, 데스크톱·모바일 웹의 라우트를 전수 대조해 맞췄습니다.",
-    result: "색인 제외 약 14만 건의 원인 제거, 2~3홉 리다이렉트를 1홉으로, sitemap 중복 1,853건 → 0",
+    result: "검색 클릭 118% 증가, 중복(대체) 페이지 37% 감소, 2~3홉 리다이렉트를 1홉으로",
     tags: ["SEO", "멀티 레포"],
     stack: ["Next.js", "Hono", "AWS (ALB, Route53)", "TypeScript"],
     period: "2026.06 ~ 2026.11",
