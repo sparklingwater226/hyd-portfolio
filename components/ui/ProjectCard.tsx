@@ -5,7 +5,7 @@ import { Tag } from "./Tag";
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/impact/${project.slug}`}
       className="group flex h-full flex-col rounded-2xl border-2 border-border bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-primary"
     >
       <div className="mb-4 flex flex-wrap gap-1.5">

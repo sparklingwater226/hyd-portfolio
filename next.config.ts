@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  async redirects() {
+    return [{ source: "/projects/:slug", destination: "/impact/:slug", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -8,13 +8,13 @@ export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/impact/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   return project ? { title: project.title, description: project.summary } : {};
 }
 
-export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/impact/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -23,7 +23,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-16">
-      <Link href="/#projects" className="text-sm text-muted hover:text-text">
+      <Link href="/#impact" className="text-sm text-muted hover:text-text">
         ← 해결한 문제
       </Link>
 

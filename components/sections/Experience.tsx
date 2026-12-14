@@ -53,7 +53,7 @@ export function Experience() {
                             {item.text}
                             {item.projectSlug && (
                               <Link
-                                href={`/projects/${item.projectSlug}`}
+                                href={`/impact/${item.projectSlug}`}
                                 className="ml-2 inline-flex items-center whitespace-nowrap rounded-full bg-border px-3 py-0.5 align-middle text-sm font-semibold text-text transition-opacity hover:opacity-80"
                               >
                                 사례 보기 →
