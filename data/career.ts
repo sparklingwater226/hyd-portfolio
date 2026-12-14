@@ -78,7 +78,6 @@ export const career: CareerEntry[] = [
           },
           {
             text: "TradingView 차트 커스터마이징과 가격 polling·WebSocket 기반 실시간 시세 연동",
-            projectSlug: "crypto-websocket",
           },
         ],
       },
