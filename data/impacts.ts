@@ -1,4 +1,4 @@
-export type Project = {
+export type Impact = {
   slug: string;
   title: string;
   summary: string;
@@ -11,8 +11,8 @@ export type Project = {
   featured: boolean;
 };
 
-/** 사례 메타데이터. 본문은 content/projects/<slug>.mdx 에 있습니다. */
-export const projects: Project[] = [
+/** 사례 메타데이터. 본문은 content/impact/<slug>.mdx 에 있습니다. */
+export const impacts: Impact[] = [
   {
     slug: "onboarding-ab-test",
     title: "온보딩 A/B 테스트 체계 구축",

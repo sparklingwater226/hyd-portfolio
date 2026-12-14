@@ -51,9 +51,9 @@ export function Experience() {
                           <span aria-hidden>•</span>
                           <span>
                             {item.text}
-                            {item.projectSlug && (
+                            {item.impactSlug && (
                               <Link
-                                href={`/impact/${item.projectSlug}`}
+                                href={`/impact/${item.impactSlug}`}
                                 className="ml-2 inline-flex items-center whitespace-nowrap rounded-full bg-border px-3 py-0.5 align-middle text-sm font-semibold text-text transition-opacity hover:opacity-80"
                               >
                                 사례 보기 →

@@ -1,15 +1,15 @@
-import { getFeaturedProjects } from "@/lib/projects";
+import { getFeaturedImpacts } from "@/lib/impacts";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ProjectCard } from "@/components/ui/ProjectCard";
+import { ImpactCard } from "@/components/ui/ImpactCard";
 
-export function FeaturedProjects() {
-  const projects = getFeaturedProjects();
+export function FeaturedImpacts() {
+  const impacts = getFeaturedImpacts();
   return (
     <section id="impact" className="mx-auto max-w-5xl px-6 py-20">
       <SectionHeading eyebrow="Impact" title="해결한 문제" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+        {impacts.map((p) => (
+          <ImpactCard key={p.slug} impact={p} />
         ))}
       </div>
     </section>
