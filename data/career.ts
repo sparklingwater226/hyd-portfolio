@@ -37,7 +37,7 @@ export const career: CareerEntry[] = [
         title: "리드 · 협업",
         items: [
           {
-            text: "웹뷰 웹앱(Next.js)과 관리자 웹 레포를 직접 만들어 운영하고, 모바일 웹과 React Native 앱은 단독 오너로 기능 개발과 릴리즈를 맡음 (2026년 6~7월 이후 레포별 커밋 비중 webview 88%, moweb 98%, mobile-app 96%)",
+            text: "모바일 웹과 iOS·Android 앱의 개발과 릴리즈를 단독으로 맡고, 앱 안의 웹뷰 웹앱과 관리자 웹은 직접 만들어 운영",
           },
           { text: "해외 외주 개발사의 PR 리뷰 96건·머지 125건을 맡아 코드 품질 기준을 지키고, 외주가 빠진 뒤 React Native 앱을 인수해 레거시 코드 정리" },
         ],
@@ -62,19 +62,19 @@ export const career: CareerEntry[] = [
         title: "웹 플랫폼",
         items: [
           {
-            text: "모든 SSR 요청이 Relay Store 하나를 공유해 약 20시간마다 나던 Pod OOM의 원인을 찾아 고치고, 루트 레이아웃의 CSR bailout을 제거해 전 페이지 SSR과 실제 404 응답을 복구",
+            text: "약 20시간마다 메모리 부족으로 재시작되던 서버와 꺼져 있던 SSR을 원인부터 고쳐, 검색엔진이 읽는 종목 페이지 본문을 0자에서 3,762자로 복구",
             projectSlug: "ssr-recovery",
           },
           {
-            text: "색인 제외 약 14만 건의 원인이던 모바일 리다이렉트를 없애고 2~3홉이던 리다이렉트를 1홉으로 정규화. 데스크톱·모바일 웹 라우트를 전수 대조하고 sitemap 중복 1,853건을 0건으로 정리하는 등 기술 SEO 정비",
+            text: "색인 제외 약 14만 건의 원인이던 모바일 리다이렉트를 없애고, 2~3번 거치던 리다이렉트를 1번으로 줄이는 등 기술 SEO 정비",
             projectSlug: "technical-seo",
           },
           {
-            text: "앱 전용이던 로그인·회원가입을 모바일 웹으로 이식 (HttpOnly 쿠키 토큰 관리, GraphQL 프록시와 토큰 자동 갱신, SSR 로그인 상태 조회 설계·구현)",
+            text: "앱에서만 되던 로그인·회원가입을 모바일 웹에 약 2주 만에 붙여, 비로그인 전용이던 웹에서 관심·알림 기능을 제공",
           },
           { text: "소셜 로그인을 서버에서 Firebase ID 토큰을 검증하는 V2 API로 전환해 인증 보안 강화" },
           {
-            text: "한국장 애프터마켓 도입에 맞춰 차트에 하드코딩돼 있던 장 시간을 서버 장 일정 API로 옮기고(API 직접 구현) 데스크톱 웹·모바일 웹·웹뷰 차트를 전환해, 데이터팀 반영일과 FE 배포를 분리",
+            text: "한국장 애프터마켓 도입에 맞춰 차트의 장 시간을 서버 API로 옮겨, 데이터팀 반영일과 FE 배포를 분리",
           },
           {
             text: "TradingView 차트 커스터마이징과 가격 polling·WebSocket 기반 실시간 시세 연동",
@@ -86,11 +86,11 @@ export const career: CareerEntry[] = [
         title: "앱 · 웹뷰",
         items: [
           {
-            text: "주요 화면을 React Native에서 Next.js SSR 웹뷰로 전환해 로딩 시간을 단축하고 플랫폼 간 기능·UX 불일치 해소",
+            text: "10여 개 도메인의 주요 화면을 React Native에서 Next.js SSR 웹뷰로 전환해 플랫폼 간 기능·UX 차이를 없애고, 화면 수정을 앱 심사 없이 배포할 수 있게 함",
             projectSlug: "rn-to-webview",
           },
           {
-            text: "React Native 0.81·Firebase v25·Android R8·New Architecture 업그레이드를 롤백 가능한 단계로 나눠 진행해 Android DEX 크기 51% 감소 (12.93MB → 6.39MB)",
+            text: "React Native 플랫폼을 롤백 가능한 단계로 나눠 최신화하고(RN 0.81, New Architecture), Android 앱 코드 크기를 51% 줄임",
           },
         ],
       },
@@ -98,18 +98,18 @@ export const career: CareerEntry[] = [
         title: "플랫폼 · 개발 생산성",
         items: [
           {
-            text: "레포마다 복사돼 있던 Quill 에디터와 TradingView 차트 datafeed를 공용 패키지로 분리하고 릴리즈를 자동화해 제품에 적용",
+            text: "레포마다 복사돼 있던 Quill 에디터와 TradingView 차트 datafeed를 공용 패키지로 분리하고 릴리즈를 자동화해, 중복 코드 약 7,500줄 삭제",
             projectSlug: "shared-packages",
           },
           {
-            text: "Next 14 → 16, React 19, Relay 20, Recoil → Jotai 이관을 bisect 가능한 단계로 진행 (호출부 288파일 codemod, SSR 상태 격리와 기존 persist·탭 동기화 키 호환 유지). 관리자 웹은 Server Actions CVE 대응을 근거로 업그레이드",
+            text: "보안 취약점 대응과 3개 웹 앱의 코드 공유를 위해 Next.js 14 → 16, React 19 메이저 업그레이드를 기존 사용자 데이터 호환을 지키며 진행",
           },
           {
-            text: "배포 중 Next.js chunk mismatch로 생기던 에러를 해결해 무중단 배포 개선",
+            text: "배포할 때마다 사용자에게 간헐적으로 뜨던 에러 화면을 원인(이전·새 빌드 혼재)부터 고쳐 무중단 배포 개선",
             projectSlug: "nextjs-chunk-mismatch",
           },
           {
-            text: "Claude Code를 주 개발 도구로 쓰며 스키마 동기화·diff 리뷰·릴리즈 브랜치 생성을 커스텀 스킬로 자동화하고, 사람과 AI 에이전트가 함께 따르는 규칙을 레포별 CLAUDE.md로 관리해 4개 레포의 컨벤션과 인수인계 문서를 유지",
+            text: "Claude Code 커스텀 스킬과 레포별 에이전트 규칙(CLAUDE.md)을 만들어 반복 작업을 자동화하고, 사람과 AI가 같은 컨벤션을 따르게 함",
           },
           { text: "제품 웹사이트·이미지 서버·백오피스를 직접 배포하고, 리브랜딩에 따른 도메인 이전과 AWS 리소스 관리" },
         ],
