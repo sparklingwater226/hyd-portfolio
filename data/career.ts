@@ -34,6 +34,14 @@ export const career: CareerEntry[] = [
     stack: ["Next.js", "React", "TypeScript", "Sass", "GraphQL", "React Native", "Redux Toolkit", "Redux-Saga"],
     groups: [
       {
+        title: "레포 오너십",
+        items: [
+          {
+            text: "웹뷰 웹앱(Next.js)과 관리자 웹 레포를 직접 만들어 운영하고, 모바일 웹과 React Native 앱은 단독 오너로 기능 개발과 릴리즈를 맡음 (2026년 6~7월 이후 레포별 커밋 비중 webview 88%, moweb 98%, mobile-app 96%)",
+          },
+        ],
+      },
+      {
         title: "제품 성장 · 실험",
         items: [
           {
@@ -54,14 +62,17 @@ export const career: CareerEntry[] = [
             text: "앱 전용이던 로그인·회원가입을 모바일 웹으로 이식 (HttpOnly 쿠키 토큰 관리, GraphQL 프록시와 토큰 자동 갱신, SSR 로그인 상태 조회 설계·구현)",
           },
           {
-            text: "SSR에서 요청 간 공유되던 Relay environment로 사용자 데이터가 섞일 수 있던 문제와, 방문자 IP 헤더 때문에 fetch 캐시가 쪼개져 upstream 호출이 늘던 문제 해결",
-            projectSlug: "ssr-relay-isolation",
+            text: "모든 SSR 요청이 Relay Store 하나를 공유해 약 20시간마다 나던 Pod OOM의 원인을 찾아 고치고, 루트 레이아웃의 CSR bailout을 제거해 전 페이지 SSR과 실제 404 응답을 복구",
+            projectSlug: "ssr-recovery",
           },
           {
             text: "TradingView 차트 커스터마이징과 가격 polling·WebSocket 기반 실시간 시세 연동",
             projectSlug: "crypto-websocket",
           },
-          { text: "메타데이터·canonical 정비와 데스크톱·모바일 웹 간 페이지 불일치 해소로 SEO 개선" },
+          {
+            text: "색인 제외 약 14만 건의 원인이던 모바일 리다이렉트를 없애고 2~3홉이던 리다이렉트를 1홉으로 정규화. 데스크톱·모바일 웹 라우트를 전수 대조하고 sitemap 중복 1,853건을 0건으로 정리하는 등 기술 SEO 정비",
+            projectSlug: "technical-seo",
+          },
         ],
       },
       {
@@ -71,20 +82,26 @@ export const career: CareerEntry[] = [
             text: "주요 화면을 React Native에서 Next.js SSR 웹뷰로 전환해 로딩 시간을 단축하고 플랫폼 간 기능·UX 불일치 해소",
             projectSlug: "rn-to-webview",
           },
+          {
+            text: "React Native 0.81·Firebase v25·Android R8·New Architecture 업그레이드를 롤백 가능한 단계로 나눠 진행해 Android DEX 크기 51% 감소 (12.93MB → 6.39MB)",
+          },
           { text: "해외 외주 개발사의 프론트엔드 코드 리뷰·커뮤니케이션을 전담하고, 인계받은 산출물의 레거시 코드 정리" },
         ],
       },
       {
-        title: "배포 · 인프라",
+        title: "플랫폼 · 배포",
         items: [
+          {
+            text: "Next 14 → 16, React 19, Relay 20, Recoil → Jotai 이관을 bisect 가능한 단계로 진행 (호출부 288파일 codemod, SSR 상태 격리와 기존 persist·탭 동기화 키 호환 유지). 관리자 웹은 Server Actions CVE 대응을 근거로 업그레이드",
+          },
           {
             text: "배포 중 Next.js chunk mismatch로 생기던 에러를 해결해 무중단 배포 개선",
             projectSlug: "nextjs-chunk-mismatch",
           },
           { text: "제품 웹사이트·이미지 서버·백오피스를 직접 배포하고, 리브랜딩에 따른 도메인 이전과 AWS 리소스 관리" },
           {
-            text: "공용 Quill 에디터 패키지를 만들고 rc·정식 릴리즈를 자동화해 제품에 적용",
-            projectSlug: "shared-quill-editor",
+            text: "레포마다 복사돼 있던 Quill 에디터와 TradingView 차트 datafeed를 공용 패키지로 분리하고 릴리즈를 자동화해 제품에 적용",
+            projectSlug: "shared-packages",
           },
         ],
       },
