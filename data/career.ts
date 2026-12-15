@@ -161,7 +161,11 @@ export const education = [
     detail: "사회학과 학사 · Notre Dame, Indiana, USA",
     period: "2011 - 2015",
   },
-  { title: "소프트웨어 엔지니어링 부트캠프 수료", period: "2021" },
+  {
+    title: "소프트웨어 엔지니어링 부트캠프 수료",
+    detail: "코드스테이츠 · 28기",
+    period: "2021",
+  },
 ];
 
 export const awards = [
