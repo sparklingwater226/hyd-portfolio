@@ -13,6 +13,11 @@
   --on-primary: #05121f;
   --accent-text: #3a7500; /* 흰 배경 위 글자용 진한 녹색 (5.6:1) */
   --highlight: #77f502; /* 글자 아래 형광펜 강조 */
+  /* 로고: 남색 원, 흰 H, 라임 선 */
+  --logo-bg: #05121f;
+  --logo-h: #ffffff;
+  --logo-ring: transparent;
+  --logo-casing: transparent;
   color-scheme: light;
 }
 
@@ -27,6 +32,11 @@
   --on-primary: #05121f;
   --accent-text: #77f502;
   --highlight: rgb(119 245 2 / 0.35); /* 어두운 배경에서는 반투명으로 눈부심을 줄임 */
+  /* 다크 로고: 배경보다 한 톤 밝은 원 + 옅은 테두리로 구분 */
+  --logo-bg: #16293d;
+  --logo-h: #e8edf2;
+  --logo-ring: rgb(232 237 242 / 0.35);
+  --logo-casing: transparent;
   color-scheme: dark;
 }
 
@@ -41,6 +51,11 @@
     --on-primary: #05121f;
     --accent-text: #77f502;
   --highlight: rgb(119 245 2 / 0.35); /* 어두운 배경에서는 반투명으로 눈부심을 줄임 */
+    /* 다크 로고: 배경보다 한 톤 밝은 원 + 옅은 테두리로 구분 */
+    --logo-bg: #16293d;
+    --logo-h: #e8edf2;
+    --logo-ring: rgb(232 237 242 / 0.35);
+    --logo-casing: transparent;
     color-scheme: dark;
   }
 }
@@ -74,4 +89,152 @@ body {
 ::selection {
   background: var(--primary);
   color: var(--on-primary);
+}
+
+/* ---------- 모션 ---------- */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 섹션이 화면에 들어올 때 아래에서 살짝 올라오며 나타남 */
+.reveal {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal[data-reveal="out"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/*
+ * 히어로 순서: 장식(가닥이 모이고 라임 선이 뻗음, ~1.4s)
+ * → 타이틀 타이핑(1.3s 시작, 글자당 50ms, ~3s 끝) → 형광펜 → 설명과 이메일
+ */
+.hero {
+  --type-start: 1.3s;
+}
+
+/* 장식: 왼쪽(글 쪽)으로 갈수록 사라지게 */
+.hero-deco {
+  mask-image: linear-gradient(to right, transparent 0%, black 45%);
+}
+.deco-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.deco-accent {
+  animation-duration: 0.7s;
+  animation-delay: 0.7s;
+}
+.deco-pop {
+  opacity: 0;
+  animation: rise-in 0.5s ease-out 0.7s forwards;
+}
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 타이틀: 글자(.tc)가 하나씩 찍힘 */
+.hero .tc {
+  position: relative;
+  opacity: 0;
+  animation: type-in 0.01s linear forwards;
+  animation-delay: calc(var(--c) * 50ms + var(--type-start));
+}
+@keyframes type-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 커서: 각 글자가 찍힌 순간부터 다음 글자가 찍힐 때까지(--dur) 그 오른쪽에 보임. 레이아웃에 영향 없게 절대 위치 */
+.hero .tc::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 0.1em;
+  bottom: 0.1em;
+  width: 0.07em;
+  margin-left: 0.05em;
+  background: var(--primary);
+  opacity: 0;
+  pointer-events: none;
+  animation: caret-on var(--dur, 50ms) steps(1) calc(var(--c) * 50ms + var(--type-start));
+}
+@keyframes caret-on {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+/* 마지막 글자 옆에서는 다 찍힌 뒤 다섯 번 깜빡이고 사라짐 */
+.hero .tc.tc-last::after {
+  animation: caret-blink 1s steps(1) calc(var(--c) * 50ms + var(--type-start)) 5;
+}
+@keyframes caret-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 키워드 형광펜: 타이핑이 끝난 뒤 왼쪽부터 칠해짐 */
+.hero-kw {
+  background-image: linear-gradient(transparent 60%, var(--highlight) 60%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  animation: marker-sweep 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--type-start) + var(--sweep-after, 1.8s));
+}
+@keyframes marker-sweep {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* 설명과 이메일: 타이핑이 끝날 즈음 차례로 올라옴 */
+.hero-after {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + var(--type-start) + 1.7s);
+}
+
+/* 움직임 줄이기를 켠 사용자에게는 애니메이션 없이 바로 보여줌 */
+@media (prefers-reduced-motion: reduce) {
+  .hero .tc,
+  .hero-after,
+  .deco-pop {
+    animation: none;
+    opacity: 1;
+  }
+  .deco-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .hero-kw {
+    animation: none;
+    background-size: 100% 100%;
+  }
+  .hero .tc::after {
+    display: none;
+  }
+  .reveal,
+  .reveal[data-reveal="out"] {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
 }
