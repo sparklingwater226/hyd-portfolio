@@ -35,7 +35,7 @@ export default async function ImpactPage({ params }: PageProps<"/impact/[slug]">
         </div>
         <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{impact.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted">{impact.summary}</p>
-        <dl className="mt-8 grid gap-4 text-sm sm:grid-cols-3">
+        <dl className="mt-8 grid gap-5 text-sm">
           <div>
             <dt className="text-muted">결과</dt>
             <dd className="mt-1 font-semibold">{impact.result}</dd>

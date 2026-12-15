@@ -1,6 +1,6 @@
 ## 문제
 
-머니터링은 `www.moneytoring.ai` 한 도메인 뒤에서 edge router가 User-Agent를 보고 모바일은 moweb, 데스크톱은 pc-web으로 트래픽을 나눕니다. 예전 모바일 도메인(`m.*`)을 없애고 단일 도메인으로 옮기는 과정에서, 같은 콘텐츠가 여러 URL로 나뉘어 검색 색인이 망가져 있었습니다.
+머니터링은 `www.moneytoring.ai` 한 도메인 뒤에서 Hono 기반 edge router가 User-Agent를 보고 모바일은 moweb, 데스크톱은 pc-web으로 트래픽을 나눕니다. 예전 모바일 도메인(`m.*`)을 없애고 단일 도메인으로 옮기는 과정에서, 같은 콘텐츠가 여러 URL로 나뉘어 검색 색인이 망가져 있었습니다.
 
 - Google Search Console의 색인 제외 사유 1·2위가 **대체 페이지 74,998건, 리디렉션 포함 67,811건(합계 약 14만 건)** 이었습니다. pc-web에 남아 있던 모바일 리다이렉트 middleware가 모바일 UA를 `?mobilePath=` 로 3xx 시키고 있었습니다.
 - `moneytoring.ai/mv/783379/` 는 ALB 301 → Next 308, `m.*/marketvoice/<id>` 는 ALB 301 → 라우터 301처럼 리다이렉트가 2~3번 튕겼습니다. ALB의 redirect 액션은 host만 바꿀 수 있기 때문입니다.
@@ -22,7 +22,7 @@
 
 ### 리다이렉트를 1홉으로
 
-ingress를 바꿔 `m.*` 와 apex 도메인 요청도 라우터 Pod까지 들어오게 했습니다. 규칙마다 미들웨어를 따로 두면 여러 규칙이 겹칠 때 다시 여러 번 튕기므로, 모든 리다이렉트가 host·경로·쿼리를 한 응답에서 정규화하는 함수를 거치게 했습니다.
+ingress를 바꿔 `m.*` 와 apex 도메인 요청도 라우터 Pod까지 들어오게 했습니다. 그리고 기존 Hono edge router에 정규화 로직을 추가했습니다. 규칙마다 미들웨어를 따로 두면 여러 규칙이 겹칠 때 다시 여러 번 튕기므로, 모든 리다이렉트가 host·경로·쿼리를 한 응답에서 정규화하는 함수를 거치게 했습니다.
 
 - 트레일링 슬래시 제거는 GET/HEAD에만 적용해 POST body를 지켰고, ALB에서 TLS가 끝나 내부 요청은 항상 http이므로 scheme을 https로 고정했습니다.
 - 배포 순서(라우터 → ingress → DNS → ALB 리다이렉트 제거)를 설계하고, IaC 밖에 있는 DNS 레코드와 "비상 복구는 DNS가 아니라 라우터 롤백"이라는 점을 README에 남겼습니다.

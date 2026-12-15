@@ -2,7 +2,7 @@
 
 데스크톱 웹(pc-web)과 모바일 웹(moweb)은 둘 다 Next.js SSR 앱이었지만, 서버 렌더링이 제대로 동작하지 않는 문제가 세 겹으로 쌓여 있었습니다.
 
-1. **주기적인 OOM**: pc-web의 Kubernetes Pod 3개가 트래픽과 무관하게 메모리 150~200MB에서 2.3~2.45GB까지 선형으로 늘다가 약 20시간마다 재시작됐습니다.
+1. **주기적인 Out-of-Memory(OOM)**: pc-web의 Kubernetes Pod 3개가 트래픽과 무관하게 메모리 150~200MB에서 2.3~2.45GB까지 선형으로 늘다가 약 20시간마다 재시작됐습니다.
 2. **비어 있는 SSR HTML**: pc-web은 루트 레이아웃 때문에 모든 페이지의 SSR 본문이 0자였고, 데이터가 없는 페이지도 HTTP 200을 내는 soft 404가 생겼습니다. moweb도 전역 래퍼가 SSR에서 항상 fallback만 내보내고 있었습니다. 검색 색인에 쓰이는 HTML이 비어 있던 셈입니다.
 3. **동작하지 않는 fetch 캐시**: moweb의 SSR GraphQL 요청에 방문자 IP 헤더(`X-Forwarded-For`)가 실려 Next.js fetch 캐시 키가 IP마다 갈라졌습니다. 5분 캐시가 사실상 동작하지 않아 방문마다 upstream을 다시 불렀습니다.
 
