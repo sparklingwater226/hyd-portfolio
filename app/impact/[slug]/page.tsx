@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getImpact, getImpacts } from "@/lib/impacts";
 import { Tag } from "@/components/ui/Tag";
+import { profile } from "@/data/profile";
+import { siteName } from "@/lib/site";
 
 // 없는 slug도 응답을 보내기 전에 정적으로 렌더링하도록 해, notFound()가 진짜 404 상태 코드로 나가게 합니다.
 export const ensureStatic = "navigation";
@@ -15,9 +17,31 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/impact/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const impact = getImpact(slug);
-  return impact
-    ? { title: impact.title, description: impact.summary, alternates: { canonical: `/impact/${slug}` } }
-    : { title: "페이지를 찾을 수 없어요" };
+  if (!impact) return { title: "페이지를 찾을 수 없어요" };
+
+  const url = `/impact/${slug}`;
+  // openGraph와 twitter는 레이아웃 값과 합쳐지지 않고 통째로 바뀌므로 공통 값도 다시 적습니다.
+  // 이미지는 같은 폴더의 opengraph-image.tsx가 사례별로 채웁니다.
+  return {
+    title: impact.title,
+    description: impact.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      siteName,
+      locale: "ko_KR",
+      title: `${impact.title} | ${profile.name}`,
+      description: impact.summary,
+      authors: [profile.name],
+      tags: impact.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${impact.title} | ${profile.name}`,
+      description: impact.summary,
+    },
+  };
 }
 
 // 뒤로 가기 링크까지는 모든 사례가 공유하는 껍데기(App Shell)라 먼저 그려지고,
