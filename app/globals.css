@@ -212,6 +212,32 @@ body {
   animation-delay: calc(var(--i, 0) * 110ms + var(--type-start) + 1.7s);
 }
 
+/* 404: 히어로와 같은 장식·형광펜·올라오기를 짧은 순서로. 끊긴 점선은 라임 선이 다 그려진 뒤 나타남 */
+.not-found {
+  --type-start: 0.2s;
+}
+.not-found .hero-after:nth-child(1) {
+  --i: 0;
+}
+.not-found .hero-after:nth-child(2) {
+  --i: 1;
+}
+.not-found .hero-after:nth-child(3) {
+  --i: 2;
+}
+.not-found .hero-after:nth-child(4) {
+  --i: 3;
+}
+.not-found .hero-after {
+  animation-delay: calc(var(--i) * 110ms + 0.3s);
+}
+.not-found .hero-kw {
+  --sweep-after: 0.7s;
+}
+.deco-lost {
+  animation-delay: 1.4s;
+}
+
 /* 움직임 줄이기를 켠 사용자에게는 애니메이션 없이 바로 보여줌 */
 @media (prefers-reduced-motion: reduce) {
   .hero .tc,
