@@ -238,3 +238,50 @@ body {
     transform: none;
   }
 }
+
+/* 모바일 메뉴 드로어: 오른쪽에서 밀려 들어오고 뒤는 어둡게 */
+.mobile-drawer[open] {
+  animation: drawer-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-drawer::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.mobile-drawer[open]::backdrop {
+  animation: backdrop-in 0.35s ease-out;
+}
+.mobile-drawer[data-closing] {
+  animation: drawer-out 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+.mobile-drawer[data-closing]::backdrop {
+  animation: backdrop-out 0.25s ease-in forwards;
+}
+@keyframes drawer-out {
+  to {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-drawer[open],
+  .mobile-drawer[open]::backdrop,
+  .mobile-drawer[data-closing],
+  .mobile-drawer[data-closing]::backdrop {
+    animation: none;
+  }
+}
