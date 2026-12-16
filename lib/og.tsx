@@ -125,6 +125,7 @@ export async function renderHomeOgImage({
   pitch: readonly [string, string];
   host: string;
 }) {
+  const words = pitch[1].split(" ");
   return new ImageResponse(
     (
       <Frame eyebrow={`${name} · ${role}`} footer={host}>
@@ -133,7 +134,7 @@ export async function renderHomeOgImage({
             display: "flex",
             flexDirection: "column",
             // 두 번째 줄이 가닥이 모이는 점(오른쪽 아래)과 겹치지 않도록 위쪽에 둡니다.
-            marginTop: -90,
+            marginTop: -40,
             fontSize: 60,
             fontWeight: 700,
             lineHeight: 1.3,
@@ -141,11 +142,13 @@ export async function renderHomeOgImage({
           }}
         >
           <div style={{ display: "flex" }}>{pitch[0]}</div>
+          {/* 두 번째 문장은 "숫자로 증명하는 개발자가" / "필요하다면"으로 한 번 더 끊어 세 줄로 보여 줍니다.
+              "숫자로 증명하는"은 사이트의 형광펜 강조처럼 라임으로 칠합니다. */}
           <div style={{ display: "flex" }}>
-            {/* 사이트의 형광펜 강조처럼 "숫자로 증명하는"만 라임으로 */}
-            <span style={{ color: colors.lime }}>{pitch[1].split(" ").slice(0, 2).join(" ")}</span>
-            <span>&nbsp;{pitch[1].split(" ").slice(2).join(" ")}</span>
+            <span style={{ color: colors.lime }}>{words.slice(0, 2).join(" ")}</span>
+            <span>&nbsp;{words.slice(2, -1).join(" ")}</span>
           </div>
+          <div style={{ display: "flex" }}>{words.at(-1)}</div>
         </div>
       </Frame>
     ),
