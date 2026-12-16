@@ -10,7 +10,7 @@ export default async function Image() {
   return renderHomeOgImage({
     name: profile.name,
     role: profile.role,
-    headline: profile.headline,
+    pitch: profile.pitch,
     host: siteHost,
   });
 }

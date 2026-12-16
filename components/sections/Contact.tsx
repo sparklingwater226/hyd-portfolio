@@ -7,9 +7,9 @@ export function Contact() {
       <div className="rounded-3xl bg-surface px-8 py-14 text-center">
         <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">Contact</p>
         <h2 className="break-keep text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-          문제를 끝까지 쫓아가
+          {profile.pitch[0]}
           <br />
-          숫자로 증명하는 개발자가 필요하다면
+          {profile.pitch[1]}
         </h2>
         <p className="mt-4 text-muted">편하게 연락 주세요.</p>
         <div className="mt-8 flex justify-center gap-4">

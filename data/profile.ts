@@ -4,6 +4,8 @@ export const profile = {
   headline: "핀테크 B2C 서비스에서 5년간 웹과 앱을 만들어 온 소프트웨어 개발자",
   tagline:
     "Next.js SSR 웹, React Native 앱, 앱 내 웹뷰를 함께 다루며 어떤 화면에서든 이질감 없는 경험을 만듭니다.",
+  /** 컨택트 섹션 제목이자 홈 공유 미리보기(OG 이미지) 문구. 두 줄로 나눠 보여 줍니다. */
+  pitch: ["문제를 끝까지 쫓아가", "숫자로 증명하는 개발자가 필요하다면"],
   email: "sparklingwater226@gmail.com",
   github: "https://github.com/sparklingwater226",
   about: [

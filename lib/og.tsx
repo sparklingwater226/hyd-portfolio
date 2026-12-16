@@ -117,33 +117,35 @@ function Frame({ eyebrow, children, footer }: { eyebrow: string; children: React
 export async function renderHomeOgImage({
   name,
   role,
-  headline,
+  pitch,
   host,
 }: {
   name: string;
   role: string;
-  headline: string;
+  pitch: readonly [string, string];
   host: string;
 }) {
   return new ImageResponse(
     (
-      <Frame eyebrow={role} footer={host}>
-        <div style={{ display: "flex", fontSize: 96, fontWeight: 700, letterSpacing: -2 }}>
-          {name}
-          <span style={{ color: colors.lime }}>.</span>
-        </div>
+      <Frame eyebrow={`${name} · ${role}`} footer={host}>
         <div
           style={{
             display: "flex",
-            marginTop: 28,
-            maxWidth: 680,
-            fontSize: 40,
+            flexDirection: "column",
+            // 두 번째 줄이 가닥이 모이는 점(오른쪽 아래)과 겹치지 않도록 위쪽에 둡니다.
+            marginTop: -90,
+            fontSize: 60,
             fontWeight: 700,
-            lineHeight: 1.35,
-            letterSpacing: -0.5,
+            lineHeight: 1.3,
+            letterSpacing: -1.5,
           }}
         >
-          {headline}
+          <div style={{ display: "flex" }}>{pitch[0]}</div>
+          <div style={{ display: "flex" }}>
+            {/* 사이트의 형광펜 강조처럼 "숫자로 증명하는"만 라임으로 */}
+            <span style={{ color: colors.lime }}>{pitch[1].split(" ").slice(0, 2).join(" ")}</span>
+            <span>&nbsp;{pitch[1].split(" ").slice(2).join(" ")}</span>
+          </div>
         </div>
       </Frame>
     ),
