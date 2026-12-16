@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { getImpact, getImpacts } from "@/lib/impacts";
 import { Tag } from "@/components/ui/Tag";
 
+// 없는 slug도 응답을 보내기 전에 정적으로 렌더링하도록 해, notFound()가 진짜 404 상태 코드로 나가게 합니다.
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return getImpacts().map((p) => ({ slug: p.slug }));
 }
