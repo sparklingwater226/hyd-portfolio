@@ -14,3 +14,9 @@ export const siteUrl = resolveSiteUrl();
 
 // 프로덕션 배포에서만 검색엔진 색인을 허용합니다. 프리뷰 배포와 로컬은 noindex입니다.
 export const isIndexable = process.env.VERCEL_ENV === "production";
+
+// 공유 미리보기와 검색 결과에 쓰는 사이트 이름. 브라우저 탭 제목과 og:site_name에 함께 씁니다.
+export const siteName = "도하영 포트폴리오";
+
+// 미리보기 카드 아래에 보일 도메인(프로토콜 없이)
+export const siteHost = new URL(siteUrl).host;
