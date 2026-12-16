@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { profile } from "@/data/profile";
+import { isIndexable, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description: profile.tagline,
+  metadataBase: new URL(siteUrl),
+  robots: isIndexable ? undefined : { index: false, follow: false },
 };
 
 // 첫 페인트 전에 저장된 테마를 적용해 깜빡임을 막습니다.

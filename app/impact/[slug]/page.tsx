@@ -15,7 +15,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/impact/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const impact = getImpact(slug);
-  return impact ? { title: impact.title, description: impact.summary } : { title: "페이지를 찾을 수 없어요" };
+  return impact
+    ? { title: impact.title, description: impact.summary, alternates: { canonical: `/impact/${slug}` } }
+    : { title: "페이지를 찾을 수 없어요" };
 }
 
 // 뒤로 가기 링크까지는 모든 사례가 공유하는 껍데기(App Shell)라 먼저 그려지고,
